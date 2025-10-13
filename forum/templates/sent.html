@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sent Messages - {{ config.SITE_NAME }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <h2>Sent Messages</h2>
+        </div>
+        
+        <div class="content">
+            <div class="navigation">
+                <a href="{{ url_for('messages.inbox') }}">Inbox</a> | 
+                <a href="{{ url_for('messages.compose') }}">Compose New Message</a>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="message-item">
+                    <h4>
+                        <a href="{{ url_for('messages.view_message', message_id=message.id) }}">
+                            {{ message.subject }}
+                        </a>
+                    </h4>
+                    <p><strong>To:</strong> {{ message.recipient.username }}</p>
+                    <p><small>{{ message.timestamp.strftime('%B %d, %Y at %I:%M %p') }}</small></p>
+                    {% if message.read %}
+                        <p><small class="read-status">✓ Read</small></p>
+                    {% else %}
+                        <p><small class="unread-status">Unread</small></p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>You haven't sent any messages yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    <footer class="footer">
+    <nav>
+        <a href="{{ url_for('routes.about') }}">About</a>
+    </nav>
+    <div style="margin-top: 0.5em; font-size: 0.9em; color: #888;">
+        &copy; {{ config.SITE_NAME }} {{ current_year if current_year else "2025" }}. All rights reserved.
+    </div>
+</footer>
+</body>
+</html>
